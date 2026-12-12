@@ -155,14 +155,13 @@
   .hero-primary{ box-shadow:0 12px 28px -14px rgba(232,182,57,.75),inset 0 1px 0 rgba(255,255,255,.25); }
   .hero-primary:hover{ box-shadow:0 16px 32px -12px rgba(232,182,57,.8),inset 0 1px 0 rgba(255,255,255,.3); }
   @media(max-width:640px){
-    .hero-premium{ min-height:calc(100svh - 4.25rem); display:flex; align-items:center; }
-    .hero-premium .relative.max-w-5xl{ padding:2.5rem 1rem 2.75rem; }
+    .hero-premium{ min-height:0; display:block; }
+    .hero-premium .relative.max-w-5xl{ padding:2.25rem 1rem 2.5rem; }
     .hero-premium .hero-calligraphy{ margin-top:1.25rem; font-size:clamp(2rem,11vw,3rem); line-height:1.35; }
     .hero-premium h2{ font-size:1rem; line-height:1.45; }
     .hero-premium .hero-proof{ margin-top:2rem; border-radius:1rem; }
-    .hero-proof-item:nth-child(3){display:none;}
-    .hero-proof-item+.hero-proof-item{border-left:0;}
-    .hero-proof-item:nth-child(2){border-left:1px solid rgba(232,207,122,.13);}
+    .hero-proof-item{ padding:.8rem .35rem; }
+    .hero-proof-item p:first-child{ font-size:.78rem; }
     .about-dialog-wrap{ align-items:flex-start; padding:.75rem; padding-top:max(.75rem,env(safe-area-inset-top)); padding-bottom:max(.75rem,env(safe-area-inset-bottom)); }
     .about-dialog{ max-height:calc(100dvh - 1.5rem); border-radius:1rem; }
     .about-dialog-head{ position:sticky; top:0; z-index:1; padding:.85rem 1rem; }
@@ -479,6 +478,32 @@
     #toTop{right:1rem;bottom:5.5rem;}
   }
 
+
+  /* ===== Poles tampilan v2: ikon seragam, judul bab, tombol melayang ===== */
+  .ico{ width:1em; height:1em; display:inline-block; vertical-align:-.14em; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .ico-lead{ margin-right:.4em; color:var(--gold); }
+  .irab-dot{ display:inline-block; width:.62rem; height:.62rem; border-radius:.2rem; margin-right:.4rem; vertical-align:.02em; }
+  .bab-head{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem 1.1rem; margin-bottom:1.6rem; padding-bottom:1.15rem; border-bottom:1px solid var(--border); }
+  .bab-head-kicker{ font-size:.68rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+  .bab-head-title{ color:var(--text-main); font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-top:.15rem; }
+  .bab-head-ar{ font-family:'Amiri',serif; font-size:1.55rem; line-height:1.5; color:var(--gold); text-align:right; white-space:nowrap; }
+  @media(max-width:640px){
+    .bab-head{ grid-template-columns:auto 1fr; }
+    .bab-head-ar{ grid-column:1 / -1; justify-self:end; font-size:1.35rem; margin-top:-.4rem; }
+  }
+  .chat-fab-icon .ico{ width:1.15rem; height:1.15rem; color:#e8cf7a; }
+  @media(max-width:767px){
+    #chatFab{ min-height:0!important; width:3.25rem!important; height:3.25rem!important; padding:0!important; justify-content:center; gap:0; }
+    #chatFab .chat-fab-label{ display:none; }
+    #chatFab .chat-fab-icon{ width:100%; height:100%; background:transparent; }
+    #chatFab .chat-fab-icon .ico{ width:1.35rem; height:1.35rem; }
+    #toTop{ width:2.6rem!important; height:2.6rem!important; right:1.33rem!important; bottom:4.9rem!important; }
+    #chatFab, #toTop{ transition:transform .28s ease, opacity .28s ease, box-shadow .2s ease; }
+    body.fab-tucked #chatFab{ transform:translateY(5.5rem); }
+    body.fab-tucked #toTop{ transform:translateY(5.5rem); }
+    main{ padding-bottom:4.5rem; }
+  }
+
   /* Settings panel */
   .settings-panel{
     position:fixed; top:1rem; right:1rem; z-index:75;
@@ -637,10 +662,32 @@
   .quiz-filter-info{width:100%;font-size:12px;color:rgba(232,207,122,.55);}
 </style>
 <!-- Tailwind CSS 3.4.17, dibangun dari kelas yang dipakai di file ini (lihat README) -->
-<style id="tailwind-build">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-right-16{right:-4rem}.-top-16{top:-4rem}.bottom-6{bottom:1.5rem}.left-0{left:0}.right-0{right:0}.right-6{right:1.5rem}.right-\[4\.5rem\]{right:4.5rem}.top-0{top:0}.top-4{top:1rem}.top-\[0\.65rem\]{top:.65rem}.z-10{z-index:10}.z-\[65\]{z-index:65}.z-\[66\]{z-index:66}.z-\[68\]{z-index:68}.z-\[69\]{z-index:69}.z-\[70\]{z-index:70}.z-\[72\]{z-index:72}.z-\[85\]{z-index:85}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-11{margin-top:2.75rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.inline-grid{display:inline-grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-56{height:14rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-\[3px\]{height:3px}.h-full{height:100%}.h-px{height:1px}.h-screen{height:100vh}.min-h-\[100px\]{min-height:100px}.w-0{width:0}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-5{width:1.25rem}.w-56{width:14rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-\[30px\]{min-width:30px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-full{--tw-translate-x:-100%}.-translate-x-full,.rotate-45{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-45{--tw-rotate:45deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.resize{resize:both}.scroll-mt-24{scroll-margin-top:6rem}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-px{gap:1px}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-10>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-yellow-300\/80{border-color:rgba(253,224,71,.8)}.border-yellow-500\/10{border-color:rgba(234,179,8,.1)}.border-yellow-500\/15{border-color:rgba(234,179,8,.15)}.border-yellow-500\/20{border-color:rgba(234,179,8,.2)}.border-yellow-500\/25{border-color:rgba(234,179,8,.25)}.border-yellow-500\/30{border-color:rgba(234,179,8,.3)}.border-yellow-500\/35{border-color:rgba(234,179,8,.35)}.border-yellow-500\/40{border-color:rgba(234,179,8,.4)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/\[\.035\]{background-color:hsla(0,0%,100%,.035)}.bg-yellow-300{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8/var(--tw-bg-opacity,1))}.bg-yellow-500\/10{background-color:rgba(234,179,8,.1)}.bg-yellow-500\/15{background-color:rgba(234,179,8,.15)}.bg-gradient-to-l{background-image:linear-gradient(to left,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-yellow-500{--tw-gradient-from:#eab308 var(--tw-gradient-from-position);--tw-gradient-to:rgba(234,179,8,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-yellow-300{--tw-gradient-to:rgba(253,224,71,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fde047 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-yellow-300{--tw-gradient-to:#fde047 var(--tw-gradient-to-position)}.to-yellow-500\/60{--tw-gradient-to:rgba(234,179,8,.6) var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-12{padding-bottom:3rem}.pl-5{padding-left:1.25rem}.pt-3{padding-top:.75rem}.text-center{text-align:center}.font-body{font-family:Inter,system-ui,sans-serif}.font-display{font-family:Plus Jakarta Sans,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[9px\]{font-size:9px}.text-\[clamp\(2\.35rem\2c 6vw\2c 4\.4rem\)\]{font-size:clamp(2.35rem,6vw,4.4rem)}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.7\]{line-height:1.7}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[\.24em\]{letter-spacing:.24em}.tracking-\[\.28em\]{letter-spacing:.28em}.tracking-\[\.2em\]{letter-spacing:.2em}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-emerald-100\/45{color:rgba(209,250,229,.45)}.text-emerald-100\/50{color:rgba(209,250,229,.5)}.text-emerald-100\/55{color:rgba(209,250,229,.55)}.text-emerald-100\/60{color:rgba(209,250,229,.6)}.text-emerald-100\/65{color:rgba(209,250,229,.65)}.text-emerald-100\/70{color:rgba(209,250,229,.7)}.text-emerald-100\/75{color:rgba(209,250,229,.75)}.text-emerald-100\/80{color:rgba(209,250,229,.8)}.text-emerald-200\/50{color:rgba(167,243,208,.5)}.text-emerald-200\/60{color:rgba(167,243,208,.6)}.text-emerald-50{--tw-text-opacity:1;color:rgb(236 253 245/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-yellow-200{--tw-text-opacity:1;color:rgb(254 240 138/var(--tw-text-opacity,1))}.text-yellow-200\/90{color:hsla(53,98%,77%,.9)}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71/var(--tw-text-opacity,1))}.text-yellow-400\/70{color:rgba(250,204,21,.7)}.text-yellow-400\/80{color:rgba(250,204,21,.8)}.text-yellow-50{--tw-text-opacity:1;color:rgb(254 252 232/var(--tw-text-opacity,1))}.text-yellow-600{--tw-text-opacity:1;color:rgb(202 138 4/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.opacity-40{opacity:.4}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-\[\.055\]{opacity:.055}.shadow-\[0_0_10px_rgba\(232\2c 207\2c 122\2c \.8\)\]{--tw-shadow:0 0 10px hsla(46,71%,69%,.8);--tw-shadow-colored:0 0 10px var(--tw-shadow-color)}.shadow-\[0_0_10px_rgba\(232\2c 207\2c 122\2c \.8\)\],.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur-2xl{--tw-blur:blur(40px)}.blur-2xl,.drop-shadow-\[0_8px_28px_rgba\(232\2c 207\2c 122\2c \.2\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_8px_28px_rgba\(232\2c 207\2c 122\2c \.2\)\]{--tw-drop-shadow:drop-shadow(0 8px 28px hsla(46,71%,69%,.2))}.grayscale{--tw-grayscale:grayscale(100%)}.filter,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[width\]{transition-property:width;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-opacity{transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-yellow-400:hover{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.hover\:bg-yellow-500\/20:hover{background-color:rgba(234,179,8,.2)}.hover\:text-yellow-200:hover{--tw-text-opacity:1;color:rgb(254 240 138/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}@media (min-width:768px){.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:grid-cols-\[1fr_auto\]{grid-template-columns:1fr auto}.md\:p-7{padding:1.75rem}.md\:p-8{padding:2rem}.md\:p-9{padding:2.25rem}.md\:px-8{padding-left:2rem;padding-right:2rem}.md\:py-\[4\.75rem\]{padding-top:4.75rem;padding-bottom:4.75rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-\[11px\]{font-size:11px}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:right-4{right:1rem}.lg\:top-4{top:1rem}.lg\:ml-72{margin-left:18rem}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:translate-x-0{--tw-translate-x:0px;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}}</style>
+<style id="tailwind-build">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-right-16{right:-4rem}.-top-16{top:-4rem}.bottom-6{bottom:1.5rem}.left-0{left:0}.right-0{right:0}.right-6{right:1.5rem}.right-\[4\.5rem\]{right:4.5rem}.top-0{top:0}.top-4{top:1rem}.top-\[0\.65rem\]{top:.65rem}.z-10{z-index:10}.z-\[65\]{z-index:65}.z-\[66\]{z-index:66}.z-\[68\]{z-index:68}.z-\[69\]{z-index:69}.z-\[70\]{z-index:70}.z-\[72\]{z-index:72}.z-\[85\]{z-index:85}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:.5rem}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-11{margin-top:2.75rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.inline-grid{display:inline-grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-56{height:14rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-\[3px\]{height:3px}.h-full{height:100%}.h-px{height:1px}.h-screen{height:100vh}.min-h-\[100px\]{min-height:100px}.w-0{width:0}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-5{width:1.25rem}.w-56{width:14rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[30px\]{min-width:30px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-full{--tw-translate-x:-100%}.-translate-x-full,.rotate-45{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-45{--tw-rotate:45deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.resize{resize:both}.scroll-mt-24{scroll-margin-top:6rem}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-px{gap:1px}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-10>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-yellow-300\/80{border-color:rgba(253,224,71,.8)}.border-yellow-500\/10{border-color:rgba(234,179,8,.1)}.border-yellow-500\/15{border-color:rgba(234,179,8,.15)}.border-yellow-500\/20{border-color:rgba(234,179,8,.2)}.border-yellow-500\/25{border-color:rgba(234,179,8,.25)}.border-yellow-500\/30{border-color:rgba(234,179,8,.3)}.border-yellow-500\/35{border-color:rgba(234,179,8,.35)}.border-yellow-500\/40{border-color:rgba(234,179,8,.4)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/\[\.035\]{background-color:hsla(0,0%,100%,.035)}.bg-yellow-300{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8/var(--tw-bg-opacity,1))}.bg-yellow-500\/10{background-color:rgba(234,179,8,.1)}.bg-yellow-500\/15{background-color:rgba(234,179,8,.15)}.bg-gradient-to-l{background-image:linear-gradient(to left,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-yellow-500{--tw-gradient-from:#eab308 var(--tw-gradient-from-position);--tw-gradient-to:rgba(234,179,8,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-yellow-300{--tw-gradient-to:rgba(253,224,71,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fde047 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-yellow-300{--tw-gradient-to:#fde047 var(--tw-gradient-to-position)}.to-yellow-500\/60{--tw-gradient-to:rgba(234,179,8,.6) var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-12{padding-bottom:3rem}.pl-5{padding-left:1.25rem}.pt-3{padding-top:.75rem}.text-center{text-align:center}.font-body{font-family:Inter,system-ui,sans-serif}.font-display{font-family:Plus Jakarta Sans,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[9px\]{font-size:9px}.text-\[clamp\(2\.35rem\2c 6vw\2c 4\.4rem\)\]{font-size:clamp(2.35rem,6vw,4.4rem)}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.7\]{line-height:1.7}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[\.24em\]{letter-spacing:.24em}.tracking-\[\.28em\]{letter-spacing:.28em}.tracking-\[\.2em\]{letter-spacing:.2em}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-emerald-100\/45{color:rgba(209,250,229,.45)}.text-emerald-100\/50{color:rgba(209,250,229,.5)}.text-emerald-100\/55{color:rgba(209,250,229,.55)}.text-emerald-100\/60{color:rgba(209,250,229,.6)}.text-emerald-100\/65{color:rgba(209,250,229,.65)}.text-emerald-100\/70{color:rgba(209,250,229,.7)}.text-emerald-100\/75{color:rgba(209,250,229,.75)}.text-emerald-100\/80{color:rgba(209,250,229,.8)}.text-emerald-200\/50{color:rgba(167,243,208,.5)}.text-emerald-200\/60{color:rgba(167,243,208,.6)}.text-emerald-50{--tw-text-opacity:1;color:rgb(236 253 245/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-yellow-200{--tw-text-opacity:1;color:rgb(254 240 138/var(--tw-text-opacity,1))}.text-yellow-200\/90{color:hsla(53,98%,77%,.9)}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71/var(--tw-text-opacity,1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21/var(--tw-text-opacity,1))}.text-yellow-400\/70{color:rgba(250,204,21,.7)}.text-yellow-400\/80{color:rgba(250,204,21,.8)}.text-yellow-50{--tw-text-opacity:1;color:rgb(254 252 232/var(--tw-text-opacity,1))}.text-yellow-500{--tw-text-opacity:1;color:rgb(234 179 8/var(--tw-text-opacity,1))}.text-yellow-600{--tw-text-opacity:1;color:rgb(202 138 4/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.opacity-30{opacity:.3}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-\[\.055\]{opacity:.055}.shadow-\[0_0_10px_rgba\(232\2c 207\2c 122\2c \.8\)\]{--tw-shadow:0 0 10px hsla(46,71%,69%,.8);--tw-shadow-colored:0 0 10px var(--tw-shadow-color)}.shadow-\[0_0_10px_rgba\(232\2c 207\2c 122\2c \.8\)\],.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur-2xl{--tw-blur:blur(40px)}.blur-2xl,.drop-shadow-\[0_8px_28px_rgba\(232\2c 207\2c 122\2c \.2\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_8px_28px_rgba\(232\2c 207\2c 122\2c \.2\)\]{--tw-drop-shadow:drop-shadow(0 8px 28px hsla(46,71%,69%,.2))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[width\]{transition-property:width;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-opacity{transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-yellow-400:hover{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.hover\:bg-yellow-500\/20:hover{background-color:rgba(234,179,8,.2)}.hover\:text-yellow-200:hover{--tw-text-opacity:1;color:rgb(254 240 138/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}@media (min-width:768px){.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:grid-cols-\[1fr_auto\]{grid-template-columns:1fr auto}.md\:p-7{padding:1.75rem}.md\:p-8{padding:2rem}.md\:p-9{padding:2.25rem}.md\:px-8{padding-left:2rem;padding-right:2rem}.md\:py-\[4\.75rem\]{padding-top:4.75rem;padding-bottom:4.75rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-\[11px\]{font-size:11px}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:right-4{right:1rem}.lg\:top-4{top:1rem}.lg\:ml-72{margin-left:18rem}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:translate-x-0{--tw-translate-x:0px;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}}</style>
 </head>
 
 <body class="font-body">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M12 20v-8"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 10c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-book-marked" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M10 3v7l2-1.5 2 1.5V3"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.3 5 6.7 5c2 0 3.6 1.1 5.3 3 1.7-1.9 3.3-3 5.3-3 3.4 0 5.5 3.4 4.2 6.7C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3l6 9-6 9-6-9z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+</svg>
 
 <div id="bgWrap"></div>
 <div id="fxWrap"></div>
@@ -753,7 +800,7 @@
 
   <!-- QUOTE OF THE DAY -->
   <div class="px-5 py-4 border-b border-yellow-500/10">
-    <p class="text-[10px] uppercase tracking-wider text-yellow-400/70 font-bold mb-2">📜 Hikmah Hari Ini</p>
+    <p class="text-[10px] uppercase tracking-wider text-yellow-400/70 font-bold mb-2"><svg class="ico ico-lead" aria-hidden="true"><use href="#i-book-open"/></svg>Hikmah Hari Ini</p>
     <p id="quoteBox" class="text-emerald-100/80 text-[12px] leading-relaxed italic"></p>
   </div>
 
@@ -814,7 +861,7 @@
         </a>
       </div>
 
-      <div class="hero-proof grid grid-cols-2 md:grid-cols-3 mt-11 max-w-3xl mx-auto rounded-2xl overflow-hidden">
+      <div class="hero-proof grid grid-cols-3 mt-11 max-w-3xl mx-auto rounded-2xl overflow-hidden">
         <div class="hero-proof-item py-3.5 px-3">
           <p class="text-yellow-200 font-bold text-sm">28 Bab</p>
           <p class="text-emerald-100/50 text-[10px] md:text-[11px] mt-1">Matn Al-Ajrumiyyah</p>
@@ -887,10 +934,10 @@
         <div id="parserOutput" class="mt-4"></div>
 
         <div class="mt-5 flex flex-wrap gap-3 text-xs">
-          <span class="px-3 py-1 rounded-lg irab-rafa border">🟥 Rafa'</span>
-          <span class="px-3 py-1 rounded-lg irab-nashab border">🟦 Nashab</span>
-          <span class="px-3 py-1 rounded-lg irab-jar border">🟩 Jar</span>
-          <span class="px-3 py-1 rounded-lg irab-jazam border">🟨 Jazam</span>
+          <span class="px-3 py-1 rounded-lg irab-rafa border"><span class="irab-dot" style="background:#b3453f"></span>Rafa'</span>
+          <span class="px-3 py-1 rounded-lg irab-nashab border"><span class="irab-dot" style="background:#1e3a8a"></span>Nashab</span>
+          <span class="px-3 py-1 rounded-lg irab-jar border"><span class="irab-dot" style="background:#14532d"></span>Jar</span>
+          <span class="px-3 py-1 rounded-lg irab-jazam border"><span class="irab-dot" style="background:#a16207"></span>Jazam</span>
         </div>
       </div>
     </section>
@@ -917,10 +964,10 @@
               Ronde: <strong id="gameRound" class="text-yellow-600">1/5</strong>
             </span>
             <span class="px-3 py-1.5 rounded-lg" style="background:var(--bg-soft);border:1px solid var(--border)">
-              Nyawa: <strong id="gameLives" class="text-red-500">❤️❤️❤️</strong>
+              Nyawa: <strong id="gameLives" class="text-red-500"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></strong>
             </span>
           </div>
-          <button id="gameReset" class="text-xs px-3 py-1.5 rounded-lg" style="background:var(--emerald);color:var(--gold-soft);font-weight:600">🔄 Ulangi</button>
+          <button id="gameReset" class="text-xs px-3 py-1.5 rounded-lg" style="background:var(--emerald);color:var(--gold-soft);font-weight:600"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg> Ulangi</button>
         </div>
 
         <div id="dragPool" class="p-4 rounded-xl border-2 border-dashed mb-5 min-h-[100px] flex flex-wrap gap-2 items-center justify-center"
@@ -930,22 +977,22 @@
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div class="drop-zone p-4 text-center" data-zone="rafa">
-            <p class="font-bold text-sm mb-1" style="color:#b3453f">🟥 RAFA'</p>
+            <p class="font-bold text-sm mb-1" style="color:#b3453f"><span class="irab-dot" style="background:#b3453f"></span>RAFA'</p>
             <p class="text-[11px]" style="color:var(--text-mute)">الرَّفْع</p>
             <div class="drop-items mt-3 space-y-2"></div>
           </div>
           <div class="drop-zone p-4 text-center" data-zone="nashab">
-            <p class="font-bold text-sm mb-1" style="color:#1e3a8a">🟦 NASHAB</p>
+            <p class="font-bold text-sm mb-1" style="color:#1e3a8a"><span class="irab-dot" style="background:#1e3a8a"></span>NASHAB</p>
             <p class="text-[11px]" style="color:var(--text-mute)">النَّصْب</p>
             <div class="drop-items mt-3 space-y-2"></div>
           </div>
           <div class="drop-zone p-4 text-center" data-zone="jar">
-            <p class="font-bold text-sm mb-1" style="color:#14532d">🟩 JAR</p>
+            <p class="font-bold text-sm mb-1" style="color:#14532d"><span class="irab-dot" style="background:#14532d"></span>JAR</p>
             <p class="text-[11px]" style="color:var(--text-mute)">الْخَفْض</p>
             <div class="drop-items mt-3 space-y-2"></div>
           </div>
           <div class="drop-zone p-4 text-center" data-zone="jazam">
-            <p class="font-bold text-sm mb-1" style="color:#78350f">🟨 JAZAM</p>
+            <p class="font-bold text-sm mb-1" style="color:#78350f"><span class="irab-dot" style="background:#a16207"></span>JAZAM</p>
             <p class="text-[11px]" style="color:var(--text-mute)">الْجَزْم</p>
             <div class="drop-items mt-3 space-y-2"></div>
           </div>
@@ -1042,20 +1089,20 @@
         </div>
 
         <div>
-          <h3 class="font-bold text-sm mb-3" style="color:var(--text-main)">📈 Intensitas Membaca per Bab (1–28)</h3>
+          <h3 class="font-bold text-sm mb-3" style="color:var(--text-main)"><svg class="ico ico-lead" aria-hidden="true"><use href="#i-chart"/></svg>Intensitas Membaca per Bab (1–28)</h3>
           <div id="barChart" class="flex items-end gap-2 h-40 p-3 rounded-xl overflow-x-auto"
                style="background:var(--bg-soft);border:1px solid var(--border)">
           </div>
         </div>
 
         <div>
-          <h3 class="font-bold text-sm mb-3" style="color:var(--text-main)">🔥 Aktivitas 30 Hari Terakhir</h3>
+          <h3 class="font-bold text-sm mb-3" style="color:var(--text-main)"><svg class="ico ico-lead" aria-hidden="true"><use href="#i-flame"/></svg>Aktivitas 30 Hari Terakhir</h3>
           <div id="heatmap" class="p-3 rounded-xl overflow-x-auto"
                style="background:var(--bg-soft);border:1px solid var(--border)"></div>
         </div>
 
         <div>
-          <h3 class="font-bold text-sm mb-3" style="color:var(--text-main)">🎯 Materi yang Perlu Diulang</h3>
+          <h3 class="font-bold text-sm mb-3" style="color:var(--text-main)"><svg class="ico ico-lead" aria-hidden="true"><use href="#i-target"/></svg>Materi yang Perlu Diulang</h3>
           <div id="weaknessBox" class="p-4 rounded-xl text-sm leading-relaxed"
                style="background:var(--bg-soft);border:1px solid var(--border);color:var(--text-soft)">
             Belum ada cukup data untuk dianalisis.
@@ -1071,7 +1118,7 @@
           <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-yellow-500/10 blur-2xl"></div>
           <div class="relative">
             <p class="text-[11px] tracking-[.28em] uppercase text-yellow-400/80">Latihan Pemahaman</p>
-            <h2 class="font-display text-2xl md:text-3xl text-yellow-200 font-bold mt-2">🏆 Tantangan Nahwu Interaktif</h2>
+            <h2 class="font-display text-2xl md:text-3xl text-yellow-200 font-bold mt-2"><svg class="ico ico-lead" aria-hidden="true"><use href="#i-trophy"/></svg>Tantangan Nahwu Interaktif</h2>
             <p class="text-emerald-100/70 text-sm mt-3 max-w-2xl leading-relaxed">
               Uji pemahaman terhadap Matn Al-Ajrumiyyah. Kumpulkan XP, jaga streak, dan raih gelar kehormatan.
             </p>
@@ -1083,7 +1130,7 @@
             <select id="quizBab"><option value="all">Semua bab</option></select>
           </label>
           <label class="quiz-filter-field"><span>Tingkat</span>
-            <select id="quizLevel"><option value="all">Semua tingkat</option><option value="dasar">Dasar</option><option value="menengah">Menengah</option><option value="lanjut">Lanjut</option></select>
+            <select id="quizLevel"><option value="all">Semua tingkat</option><option value="dasar" selected>Dasar (disarankan untuk pemula)</option><option value="menengah">Menengah</option><option value="lanjut">Lanjut</option></select>
           </label>
           <button id="quizStart" type="button" class="quiz-filter-start">Mulai Sesi Baru</button>
           <p id="quizPoolInfo" class="quiz-filter-info" aria-live="polite"></p>
@@ -1096,7 +1143,7 @@
           </div>
           <div class="px-5 py-4 text-center" style="background:var(--bg-code)">
             <p class="text-[10px] uppercase tracking-wider text-emerald-200/50">Streak</p>
-            <p id="gStreak" class="text-2xl font-extrabold text-yellow-300 mt-1">🔥 0</p>
+            <p id="gStreak" class="text-2xl font-extrabold text-yellow-300 mt-1"><svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg> 0</p>
           </div>
           <div class="px-5 py-4 text-center" style="background:var(--bg-code)">
             <p class="text-[10px] uppercase tracking-wider text-emerald-200/50">Benar</p>
@@ -1116,7 +1163,7 @@
       </div>
 
       <div class="bab-card reveal mt-8 p-6 md:p-8">
-        <h3 class="font-display text-xl font-bold mb-1" style="color:var(--text-main)">🎖️ Papan Gelar</h3>
+        <h3 class="font-display text-xl font-bold mb-1" style="color:var(--text-main)"><svg class="ico ico-lead" aria-hidden="true"><use href="#i-award"/></svg>Papan Gelar</h3>
         <p class="text-sm mb-5" style="color:var(--text-mute)">Kumpulkan XP untuk membuka setiap gelar kehormatan.</p>
         <div id="badgeBoard" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
       </div>
@@ -1195,9 +1242,8 @@
 <!-- FLOATING CHATBOT BUTTON -->
 <button id="chatFab" aria-label="Buka Ustadz AI" aria-expanded="false"
   class="fixed z-[68] font-bold" aria-controls="chatbot">
-  <span class="chat-fab-icon" aria-hidden="true">🤖</span>
+  <span class="chat-fab-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
   <span class="chat-fab-label"><small>Asisten AI</small><strong>Ustadz AI</strong></span>
-  <span class="chat-fab-spark" aria-hidden="true">✦</span>
   <span class="chat-fab-dot absolute rounded-full bg-yellow-400 animate-pulse"></span>
 </button>
 
@@ -1468,11 +1514,12 @@ function updateSideStats(){
 /* =========================================================
    BAB DATA (all 28)
    ========================================================= */
+const ICON = (name, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const BAB_DATA = [
   { id:'bab-01', num:'01', title:'Muqaddimah', ar:'الْمُقَدِّمَة',
     matn:['بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ','قَالَ الشَّيْخُ الصَّنْهَاجِيُّ رَحِمَهُ اللهُ تَعَالَى','الْحَمْدُ لِلهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ'],
     terjemah:'"Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Telah berkata Pengarang kitab ini (As-Syaikh As-Sanhaji) semoga Allah Ta\'ala merahmatinya: Segala puji bagi Allah Rabb semesta alam, serta shalawat dan salam semoga tercurah kepada junjungan kita Nabi Muhammad beserta keluarga dan seluruh sahabatnya."',
-    syarah:'<strong>Kitab Matn Al-Ajrumiyyah</strong> adalah mukhtashar (ringkasan) paling utama dalam ilmu Nahwu yang disusun oleh Abu \'Abdillah Muhammad bin Muhammad bin Daud Al-Sanhaji Al-Fasi (wafat 723 H), yang terkenal dengan nama <em>Ibn Ajurrum</em>.<div class="mt-4 rounded-lg border p-4" style="background:var(--bg-card);border-color:var(--border)"><p class="font-bold text-sm mb-1.5" style="color:var(--text-main)">💡 Keutamaan Mempelajari Ilmu Nahwu</p><p class="text-sm leading-relaxed" style="color:var(--text-soft)">Ilmu Nahwu adalah fondasi utama untuk memahami struktur kalimat Al-Qur\'an, Al-Hadits, dan kitab-kitab turats. Memahami i\'rab mencegah seseorang dari kesalahan fatal (lahn).</p></div>'
+    syarah:'<strong>Kitab Matn Al-Ajrumiyyah</strong> adalah mukhtashar (ringkasan) paling utama dalam ilmu Nahwu yang disusun oleh Abu \'Abdillah Muhammad bin Muhammad bin Daud Al-Sanhaji Al-Fasi (wafat 723 H), yang terkenal dengan nama <em>Ibn Ajurrum</em>.<div class="mt-4 rounded-lg border p-4" style="background:var(--bg-card);border-color:var(--border)"><p class="font-bold text-sm mb-1.5" style="color:var(--text-main)"><svg class="ico ico-lead" aria-hidden="true"><use href="#i-bulb"/></svg>Keutamaan Mempelajari Ilmu Nahwu</p><p class="text-sm leading-relaxed" style="color:var(--text-soft)">Ilmu Nahwu adalah fondasi utama untuk memahami struktur kalimat Al-Qur\'an, Al-Hadits, dan kitab-kitab turats. Memahami i\'rab mencegah seseorang dari kesalahan fatal (lahn).</p></div>'
   },
   { id:'bab-02', num:'02', title:'Al-Kalam', ar:'بَابُ الْكَلَام',
     matn:['الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ','وَأَقْسَامُهُ ثَلَاثَةٌ: اسْمٌ، وَفِعْلٌ، وَحَرْفٌ جَاءَ لِمَعْنًى','فَالِاسْمُ يُعْرَفُ بِالْخَفْضِ، وَالتَّنْوِينِ، وَدُخُولِ الْأَلِفِ وَاللَّامِ','وَحُرُوفِ الْخَفْضِ وَهِيَ: مِنْ، وَإِلَى، وَعَنْ، وَعَلَى، وَفِي، وَرُبَّ، وَالْبَاءِ، وَالْكَافِ، وَاللَّامِ','وَحُرُوفِ الْقَسَمِ وَهِيَ: الْوَاوُ، وَالْبَاءُ، وَالتَّاءُ','وَالْفِعْلُ يُعْرَفُ بِقَدْ، وَالسِّينِ، وَسَوْفَ، وَتَاءِ التَّأْنِيثِ السَّاكِنَةِ','وَالْحَرْفُ: مَا لَا يَصْلُحُ مَعَهُ دَلِيلُ الِاسْمِ وَلَا دَلِيلُ الْفِعْلِ'],
@@ -1487,7 +1534,7 @@ const BAB_DATA = [
   { id:'bab-03', num:'03', title:'Al-I\'rab', ar:'بَابُ الْإِعْرَاب',
     matn:['الْإِعْرَابُ هُوَ تَغْيِيرُ أَوَاخِرِ الْكَلِمِ لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا لَفْظًا أَوْ تَقْدِيرًا','وَأَقْسَامُهُ أَرْبَعَةٌ: رَفْعٌ، وَنَصْبٌ، وَخَفْضٌ، وَجَزْمٌ','فَلِلْأَسْمَاءِ مِنْ ذَلِكَ: الرَّفْعُ، وَالنَّصْبُ، وَالْخَفْضُ، وَلَا جَزْمَ فِيهَا','وَلِلْأَفْعَالِ مِنْ ذَلِكَ: الرَّفْعُ، وَالنَّصْبُ، وَالْجَزْمُ، وَلَا خَفْضَ فِيهَا'],
     terjemah:'"I\'rab adalah perubahan akhir kata disebabkan perbedaan amil yang masuk padanya, baik secara lafzhi maupun taqdiri. Pembagiannya ada empat: Rafa\', Nashab, Khafadh, dan Jazam."',
-    syarah:'<div class="grid md:grid-cols-2 gap-4"><div class="rounded-xl border p-4" style="border-color:var(--border);background:var(--bg-card)"><p class="font-bold text-sm mb-2">🔹 I\'rab Isim</p><p class="text-sm">Rafa\', Nashab, Khafadh/Jar. <span class="text-red-700 font-semibold">Tidak ada Jazam.</span></p></div><div class="rounded-xl border p-4" style="border-color:var(--border);background:var(--bg-card)"><p class="font-bold text-sm mb-2">🔸 I\'rab Fi\'il Mudhari\'</p><p class="text-sm">Rafa\', Nashab, Jazam. <span class="text-red-700 font-semibold">Tidak ada Khafadh.</span></p></div></div>'
+    syarah:'<div class="grid md:grid-cols-2 gap-4"><div class="rounded-xl border p-4" style="border-color:var(--border);background:var(--bg-card)"><p class="font-bold text-sm mb-2"><svg class="ico text-emerald-600 mr-1" aria-hidden="true"><use href="#i-diamond"/></svg> I\'rab Isim</p><p class="text-sm">Rafa\', Nashab, Khafadh/Jar. <span class="text-red-700 font-semibold">Tidak ada Jazam.</span></p></div><div class="rounded-xl border p-4" style="border-color:var(--border);background:var(--bg-card)"><p class="font-bold text-sm mb-2"><svg class="ico text-yellow-600 mr-1" aria-hidden="true"><use href="#i-diamond"/></svg> I\'rab Fi\'il Mudhari\'</p><p class="text-sm">Rafa\', Nashab, Jazam. <span class="text-red-700 font-semibold">Tidak ada Khafadh.</span></p></div></div>'
   },
   { id:'bab-04', num:'04', title:'Tanda I\'rab', ar:'بَابُ عَلَامَاتِ الْإِعْرَاب',
     matn:['لِلرَّفْعِ أَرْبَعُ عَلَامَاتٍ: الضَّمَّةُ، وَالْوَاوُ، وَالْأَلِفُ، وَالنُّونُ','وَلِلنَّصْبِ خَمْسُ عَلَامَاتٍ: الْفَتْحَةُ، وَالْأَلِفُ، وَالْكَسْرَةُ، وَالْيَاءُ، وَحَذْفُ النُّونِ','وَلِلْخَفْضِ ثَلَاثُ عَلَامَاتٍ: الْكَسْرَةُ، وَالْيَاءُ، وَالْفَتْحَةُ','وَلِلْجَزْمِ عَلَامَتَانِ: السُّكُونُ، وَالْحَذْفُ'],
@@ -1507,7 +1554,7 @@ const BAB_DATA = [
   { id:'bab-06', num:'06', title:'Al-Af\'al', ar:'بَابُ الْأَفْعَال',
     matn:['الْأَفْعَالُ ثَلَاثَةٌ: مَاضٍ، وَمُضَارِعٌ، وَأَمْرٌ، نَحْوَ: ضَرَبَ، وَيَضْرِبُ، وَاضْرِبْ','فَالْمَاضِي مَفْتُوحُ الْآخِرِ أَبَدًا','وَالْأَمْرُ مَجْزُومٌ أَبَدًا','وَالْمُضَارِعُ: مَا كَانَ فِي أَوَّلِهِ إِحْدَى الزَّوَائِدِ الْأَرْبَعِ: الْهَمْزَةُ وَالنُّونُ وَالْيَاءُ وَالتَّاءُ'],
     terjemah:'"Fi\'il terbagi tiga: Madhi (mabni fathah), Amr (mabni sukun), dan Mudhari\' (marfu\' kecuali jika kemasukan Amil Nashab atau Amil Jazam)."',
-    syarah:'<div class="rounded-xl border p-4 mb-4" style="border-color:var(--border);background:var(--bg-card)"><p class="font-bold text-sm mb-2">🔹 Amil Nawasib (10)</p><div class="flex flex-wrap gap-2">'+['أَنْ','لَنْ','إِذَنْ','كَيْ','لَامُ كَيْ','لَامُ الْجُحُودِ','حَتَّى','الْجَوَابُ بِالْفَاءِ','الْوَاو','أَوْ'].map(w=>`<span class="ar text-base rounded-lg px-3 py-1 border" style="background:var(--bg-soft);border-color:var(--border)">${w}</span>`).join('')+'</div></div><div class="rounded-xl border p-4" style="border-color:var(--border);background:var(--bg-card)"><p class="font-bold text-sm mb-2">🔸 Amil Jawazim (18)</p><div class="flex flex-wrap gap-2">'+['لَمْ','لَمَّا','أَلَمْ','أَلَمَّا','لَامُ الْأَمْر','لَا فِي النَّهْي','إِنْ','مَا','مَنْ','مَهْمَا','إِذْمَا','أَيٌّ','مَتَى','أَيَّانَ','أَيْنَ','أَنَّى','حَيْثُمَا','كَيْفَمَا'].map(w=>`<span class="ar text-base rounded-lg px-3 py-1 border" style="background:var(--bg-soft);border-color:var(--border)">${w}</span>`).join('')+'</div></div>'
+    syarah:'<div class="rounded-xl border p-4 mb-4" style="border-color:var(--border);background:var(--bg-card)"><p class="font-bold text-sm mb-2"><svg class="ico text-emerald-600 mr-1" aria-hidden="true"><use href="#i-diamond"/></svg> Amil Nawasib (10)</p><div class="flex flex-wrap gap-2">'+['أَنْ','لَنْ','إِذَنْ','كَيْ','لَامُ كَيْ','لَامُ الْجُحُودِ','حَتَّى','الْجَوَابُ بِالْفَاءِ','الْوَاو','أَوْ'].map(w=>`<span class="ar text-base rounded-lg px-3 py-1 border" style="background:var(--bg-soft);border-color:var(--border)">${w}</span>`).join('')+'</div></div><div class="rounded-xl border p-4" style="border-color:var(--border);background:var(--bg-card)"><p class="font-bold text-sm mb-2"><svg class="ico text-yellow-600 mr-1" aria-hidden="true"><use href="#i-diamond"/></svg> Amil Jawazim (18)</p><div class="flex flex-wrap gap-2">'+['لَمْ','لَمَّا','أَلَمْ','أَلَمَّا','لَامُ الْأَمْر','لَا فِي النَّهْي','إِنْ','مَا','مَنْ','مَهْمَا','إِذْمَا','أَيٌّ','مَتَى','أَيَّانَ','أَيْنَ','أَنَّى','حَيْثُمَا','كَيْفَمَا'].map(w=>`<span class="ar text-base rounded-lg px-3 py-1 border" style="background:var(--bg-soft);border-color:var(--border)">${w}</span>`).join('')+'</div></div>'
   },
   { id:'bab-07', num:'07', title:'Marfu\'at Al-Asma\'', ar:'بَابُ الْمَرْفُوعَات',
     matn:['الْمَرْفُوعَاتُ سَبْعَةٌ: الْفَاعِلُ، وَالْمَفْعُولُ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ، وَالْمُبْتَدَأُ، وَالْخَبَرُ، وَاسْمُ كَانَ وَأَخَوَاتِهَا، وَخَبَرُ إِنَّ وَأَخَوَاتِهَا، وَالتَّابِعُ لِلْمَرْفُوعِ'],
@@ -1689,13 +1736,14 @@ BAB_DATA.forEach(b => {
   sec.dataset.num = b.num;
   sec.className = 'bab-card reveal scroll-mt-24 p-6 md:p-9';
   let html = `
-    <div class="flex items-start gap-4 mb-6">
+    <header class="bab-head">
       <div class="bab-num w-12 h-12 rounded-xl grid place-items-center text-sm shrink-0">${b.num}</div>
-      <div>
-        <h2 class="font-display text-xl md:text-2xl font-bold" style="color:var(--text-main)">Bab ${b.num} — ${b.title}</h2>
-        <p class="ar text-lg mt-0.5" style="color:var(--text-mute)">${b.ar}</p>
+      <div class="min-w-0">
+        <p class="bab-head-kicker">Bab ${b.num} dari ${BAB_DATA.length}</p>
+        <h2 class="bab-head-title font-display text-xl md:text-2xl">${b.title}</h2>
       </div>
-    </div>`;
+      <p class="bab-head-ar" lang="ar" dir="rtl">${b.ar}</p>
+    </header>`;
 
   if (b.matn && b.matn.length){
     html += `
@@ -1989,6 +2037,17 @@ function onScroll(){
   navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
 }
 window.addEventListener('scroll', onScroll, { passive:true });
+(function tuckFloatingButtons(){
+  const phone = matchMedia('(max-width:767px)');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (!phone.matches || document.body.classList.contains('chat-open')){ document.body.classList.remove('fab-tucked'); lastY = y; return; }
+    if (Math.abs(y - lastY) < 8) return;
+    document.body.classList.toggle('fab-tucked', y > lastY && y > 400);
+    lastY = y;
+  }, { passive:true });
+})();
 onScroll();
 toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
 
@@ -2203,7 +2262,7 @@ let gameState = { round:0, score:0, lives:3, currentWords:[], placed:{} };
 
 function startRound(){
   if (gameState.round >= DRAG_ROUNDS.length){
-    document.getElementById('dragPool').innerHTML = '<p class="text-sm font-bold" style="color:var(--text-mute)">🎉 Semua ronde selesai! Klik Ulangi untuk bermain lagi.</p>';
+    document.getElementById('dragPool').innerHTML = '<p class="text-sm font-bold" style="color:var(--text-mute)">' + ICON('star') + ' Semua ronde selesai! Klik Ulangi untuk bermain lagi.</p>';
     return;
   }
   const round = DRAG_ROUNDS[gameState.round];
@@ -2280,11 +2339,11 @@ document.querySelectorAll('.drop-zone').forEach(zone => {
         gameState.round++;
         setTimeout(() => {
           if (gameState.round < DRAG_ROUNDS.length){
-            showGameFeedback('✅ Ronde selesai! Lanjut ke ronde berikutnya...', 'success');
+            showGameFeedback(ICON('check-circle') + ' Ronde selesai! Lanjut ke ronde berikutnya...', 'success');
             setTimeout(startRound, 1200);
           } else {
             document.getElementById('gameFeedback').classList.remove('hidden');
-            document.getElementById('gameFeedback').innerHTML = `🎉 <strong>Selamat!</strong> Semua ronde selesai dengan skor <strong>${gameState.score}</strong>!`;
+            document.getElementById('gameFeedback').innerHTML = `${ICON('star')} <strong>Selamat!</strong> Semua ronde selesai dengan skor <strong>${gameState.score}</strong>!`;
           }
         }, 400);
       }
@@ -2295,11 +2354,11 @@ document.querySelectorAll('.drop-zone').forEach(zone => {
       wordEl.classList.add('shake');
       setTimeout(() => wordEl.classList.remove('shake'), 500);
       gameState.lives--;
-      document.getElementById('gameLives').textContent = '❤️'.repeat(Math.max(0, gameState.lives)) || '💀';
+      document.getElementById('gameLives').innerHTML = ICON('heart').repeat(Math.max(0, gameState.lives)) || ICON('x-circle');
       if (gameState.lives <= 0){
         gameState.over = true;
         document.getElementById('gameFeedback').classList.remove('hidden');
-        document.getElementById('gameFeedback').innerHTML = `💀 <strong>Game Over!</strong> Skor akhir: <strong>${gameState.score}</strong>. Klik Ulangi untuk coba lagi.`;
+        document.getElementById('gameFeedback').innerHTML = `${ICON('x-circle')} <strong>Game Over!</strong> Skor akhir: <strong>${gameState.score}</strong>. Klik Ulangi untuk coba lagi.`;
       }
     }
   });
@@ -2334,7 +2393,7 @@ function showGameFeedback(msg, type){
 document.getElementById('gameReset').addEventListener('click', () => {
   gameState = { round:0, score:0, lives:3, currentWords:[], placed:{} };
   document.getElementById('gameScore').textContent = '0';
-  document.getElementById('gameLives').textContent = '❤️❤️❤️';
+  document.getElementById('gameLives').innerHTML = ICON('heart').repeat(3);
   document.getElementById('gameFeedback').classList.add('hidden');
   startRound();
 });
@@ -2570,12 +2629,12 @@ function updateAnalytics(){
   const weak = document.getElementById('weaknessBox');
   const babStats = Object.entries(p.quizByBab || {}).filter(([_,v]) => v.wrong > 0);
   if (babStats.length === 0){
-    weak.innerHTML = '🎯 Belum ada cukup data. Kerjakan kuis & flashcard untuk mendapatkan analisis.';
+    weak.innerHTML = ICON('target') + ' Belum ada cukup data. Kerjakan kuis & flashcard untuk mendapatkan analisis.';
   } else {
     babStats.sort((a, b) => b[1].wrong - a[1].wrong);
     const top3 = babStats.slice(0, 3).map(([babId, v]) => {
       const b = BAB_DATA.find(x => x.id === babId);
-      return `<li>📌 <strong>${b ? b.title : babId}</strong> — ${v.wrong} kesalahan. <a href="#${babId}" style="color:var(--gold)">Muraja'ah →</a></li>`;
+      return `<li>${ICON('bookmark')} <strong>${b ? b.title : babId}</strong> — ${v.wrong} kesalahan. <a href="#${babId}" style="color:var(--gold)">Muraja'ah →</a></li>`;
     }).join('');
     weak.innerHTML = `<p class="font-bold mb-2" style="color:var(--text-main)">Rekomendasi muraja'ah:</p><ul class="space-y-1">${top3}</ul>`;
   }
@@ -2777,7 +2836,11 @@ QUIZ_BASE.forEach(q => { if (!q.level) q.level = 'dasar'; });
 const QUIZ_ALL = QUIZ_BASE.concat(QUIZ_BANK);
 const QUIZ_SESSION_SIZE = 20;
 const QUIZ_LEVELS = { dasar:'Dasar', menengah:'Menengah', lanjut:'Lanjut' };
-let quizFilter = { bab:'all', level:'all' };
+let quizFilter = { bab:'all', level:'dasar' };
+try {
+  const savedFilter = JSON.parse(localStorage.getItem('ajr_quiz_filter') || 'null');
+  if (savedFilter && typeof savedFilter.bab === 'string' && typeof savedFilter.level === 'string') quizFilter = savedFilter;
+} catch (e) {}
 let QUIZ = [];
 
 function shuffled(list){
@@ -2822,7 +2885,13 @@ function updateQuizPoolInfo(){
     opt.textContent = `Bab ${b.num} — ${b.title} (${count})`;
     babSelect.appendChild(opt);
   });
-  const onChange = () => { quizFilter = { bab: babSelect.value, level: levelSelect.value }; updateQuizPoolInfo(); };
+  if ([...babSelect.options].some(o => o.value === quizFilter.bab)) babSelect.value = quizFilter.bab; else quizFilter.bab = 'all';
+  if ([...levelSelect.options].some(o => o.value === quizFilter.level)) levelSelect.value = quizFilter.level; else quizFilter.level = 'dasar';
+  const onChange = () => {
+    quizFilter = { bab: babSelect.value, level: levelSelect.value };
+    try { localStorage.setItem('ajr_quiz_filter', JSON.stringify(quizFilter)); } catch (e) {}
+    updateQuizPoolInfo();
+  };
   babSelect.addEventListener('change', onChange);
   levelSelect.addEventListener('change', onChange);
   startBtn.addEventListener('click', () => {
@@ -2844,23 +2913,23 @@ const gTotal = document.getElementById('gTotal');
 const gBar = document.getElementById('gBar');
 
 const RANKS = [
-  { min:0, name:'مُبْتَدِئ', label:'Mubtadi\' — Pemula', icon:'🌱' },
-  { min:100, name:'مُتَوَسِّط', label:'Mutawassith — Menengah', icon:'📗' },
-  { min:200, name:'مُتَقَدِّم', label:'Mutaqaddim — Lanjutan', icon:'📘' },
-  { min:300, name:'حَاذِق', label:'Hadziq — Mahir', icon:'🏅' },
-  { min:380, name:'عَلَّامَة', label:'Allamah — Ahli Nahwu', icon:'👑' }
+  { min:0, name:'مُبْتَدِئ', label:'Mubtadi\' — Pemula', icon:'sprout' },
+  { min:100, name:'مُتَوَسِّط', label:'Mutawassith — Menengah', icon:'book' },
+  { min:200, name:'مُتَقَدِّم', label:'Mutaqaddim — Lanjutan', icon:'book-marked' },
+  { min:300, name:'حَاذِق', label:'Hadziq — Mahir', icon:'award' },
+  { min:380, name:'عَلَّامَة', label:'Allamah — Ahli Nahwu', icon:'crown' }
 ];
 const BADGES = [
-  { xp:0, icon:'🌱', name:'Langkah Pertama', need:'Mulai latihan' },
-  { xp:40, icon:'📗', name:'Penuntut Ilmu', need:'40 XP' },
-  { xp:90, icon:'🔥', name:'Streak Membara', need:'90 XP' },
-  { xp:150, icon:'🏅', name:'Hafizh Kaidah', need:'150 XP' },
-  { xp:210, icon:'👑', name:'Ahli Nahwu', need:'210 XP' }
+  { xp:0, icon:'sprout', name:'Langkah Pertama', need:'Mulai latihan' },
+  { xp:40, icon:'book', name:'Penuntut Ilmu', need:'40 XP' },
+  { xp:90, icon:'flame', name:'Streak Membara', need:'90 XP' },
+  { xp:150, icon:'award', name:'Hafizh Kaidah', need:'150 XP' },
+  { xp:210, icon:'crown', name:'Ahli Nahwu', need:'210 XP' }
 ];
 
 function updateHUD(){
   gScore.textContent = state.score;
-  gStreak.textContent = '🔥 ' + state.streak;
+  gStreak.innerHTML = ICON('flame') + ' ' + state.streak;
   gCorrect.textContent = state.correctCount;
   gTotal.textContent = Math.min(state.idx + 1, QUIZ.length) + '/' + QUIZ.length;
   gBar.style.width = QUIZ.length ? ((state.idx / QUIZ.length) * 100) + '%' : '0%';
@@ -2878,7 +2947,7 @@ function renderBadges(){
     div.style.background = unlocked ? 'linear-gradient(180deg,var(--gold-soft),var(--gold))' : 'var(--bg-soft)';
     div.style.borderColor = unlocked ? 'var(--gold)' : 'var(--border)';
     div.innerHTML = `
-      <div class="text-3xl ${unlocked ? '' : 'grayscale opacity-40'}">${b.icon}</div>
+      <div class="text-3xl ${unlocked ? 'text-yellow-500' : 'opacity-30'}">${ICON(b.icon)}</div>
       <p class="font-bold text-sm mt-2" style="color:${unlocked ? '#3a2a05' : 'var(--text-mute)'}">${b.name}</p>
       <p class="text-[11px] mt-0.5" style="color:${unlocked ? '#5a4510' : 'var(--text-mute)'}">${unlocked ? 'Terbuka ✓' : b.need}</p>`;
     board.appendChild(div);
@@ -2910,7 +2979,7 @@ function renderQuestion(){
     <div class="pop">
       <div class="flex items-center justify-between mb-5">
         <span class="text-[11px] tracking-[.2em] uppercase font-bold" style="color:var(--gold-soft)">Soal ${state.idx+1} dari ${QUIZ.length} · ${QUIZ_LEVELS[q.level] || 'Dasar'}</span>
-        <span class="text-[11px] px-3 py-1 rounded-full" style="background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.2);color:#e8cf7a">${state.streak > 1 ? '🔥 Streak ' + state.streak : 'Pertahankan fokus'}</span>
+        <span class="text-[11px] px-3 py-1 rounded-full" style="background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.2);color:#e8cf7a">${state.streak > 1 ? ICON('flame') + ' Streak ' + state.streak : 'Pertahankan fokus'}</span>
       </div>
       <h3 class="font-display text-lg md:text-xl leading-relaxed mb-6" style="color:#f6efdc">${q.q}</h3>
       <div id="opts" class="grid gap-3"></div>
@@ -2975,10 +3044,10 @@ function handleAnswer(choice, btn){
   fb.innerHTML = `
     <div class="pop rounded-xl p-5 border" style="background:var(--bg-soft);border-color:var(--border)">
       <p class="font-bold text-sm mb-2" style="color:${isCorrect ? '#2f6e47' : '#b3453f'}">
-        ${isCorrect ? '✓ Jawaban Benar!' : '✕ Belum Tepat'}${isCorrect && state.streak > 1 ? ` <span style="color:var(--gold)">🔥 Streak ${state.streak}</span>` : ''}
+        ${isCorrect ? '✓ Jawaban Benar!' : '✕ Belum Tepat'}${isCorrect && state.streak > 1 ? ` <span style="color:var(--gold)">${ICON('flame')} Streak ${state.streak}</span>` : ''}
       </p>
       <p class="text-sm leading-relaxed mb-3" style="color:var(--text-soft)"><strong>Syarah:</strong> ${q.ex}</p>
-      <a href="#${q.bab}" class="inline-block text-xs font-semibold underline" style="color:var(--gold)">📖 Baca bab terkait →</a>
+      <a href="#${q.bab}" class="inline-block text-xs font-semibold underline" style="color:var(--gold)">${ICON('book-open')} Baca bab terkait →</a>
       <button id="nextBtn" class="mt-4 block w-full md:w-auto rounded-xl px-5 py-2.5 text-sm font-bold transition" style="background:var(--emerald);color:var(--gold-soft)">
         ${state.idx === QUIZ.length - 1 ? 'Lihat Hasil Akhir →' : 'Soal Berikutnya →'}
       </button>
@@ -3004,7 +3073,7 @@ function renderResult(){
 
   quizArea.innerHTML = `
     <div class="pop text-center">
-      <div class="text-6xl mb-4">${rank.icon}</div>
+      <div class="text-6xl mb-4 text-yellow-400">${ICON(rank.icon)}</div>
       <p class="text-[11px] tracking-[.28em] uppercase" style="color:var(--gold-soft)">Gelar Anda</p>
       <h3 class="ar-display text-4xl mt-2" style="color:var(--gold-soft)">${rank.name}</h3>
       <p class="font-display font-bold text-lg mt-2" style="color:#f6efdc">${rank.label}</p>
@@ -3022,13 +3091,13 @@ function renderResult(){
           <p class="text-[11px] uppercase mt-1" style="color:rgba(232,207,122,.5)">Akurasi</p>
         </div>
         <div class="rounded-xl py-4" style="background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.2)">
-          <p class="font-extrabold text-2xl" style="color:var(--gold-soft)">🔥 ${state.bestStreak}</p>
+          <p class="font-extrabold text-2xl" style="color:var(--gold-soft)">${ICON('flame')} ${state.bestStreak}</p>
           <p class="text-[11px] uppercase mt-1" style="color:rgba(232,207,122,.5)">Streak</p>
         </div>
       </div>
       <div class="flex flex-wrap justify-center gap-3 mt-8">
-        <button id="retryBtn" class="rounded-xl px-6 py-3 font-bold text-sm" style="background:var(--gold);color:#143023">🔄 Ulangi Latihan</button>
-        <a href="#bab-01" class="rounded-xl px-6 py-3 font-semibold text-sm" style="border:1px solid rgba(201,162,39,.4);color:var(--gold-soft)">📖 Baca Ulang Matn</a>
+        <button id="retryBtn" class="rounded-xl px-6 py-3 font-bold text-sm" style="background:var(--gold);color:#143023">${ICON('refresh')} Ulangi Latihan</button>
+        <a href="#bab-01" class="rounded-xl px-6 py-3 font-semibold text-sm" style="border:1px solid rgba(201,162,39,.4);color:var(--gold-soft)">${ICON('book-open')} Baca Ulang Matn</a>
       </div>
     </div>`;
 
@@ -3080,13 +3149,13 @@ const KB = [
   { keys:['naib','na\'ib','نائب'],
     ans:'<strong>Na\'ib Fa\'il (نَائِبُ الْفَاعِل)</strong> adalah isim marfu\' yang tidak disebutkan fa\'ilnya (subjek pasif).<br><br>Jika madhi: dhammah awal + kasrah sebelum akhir.<br>Jika mudhari\': dhammah awal + fathah sebelum akhir.<br><br>Contoh: <span class="ar">ضُرِبَ زَيْدٌ</span>' },
   { keys:['salam','sapaan','halo','hai','assalam'],
-    ans:'<span class="ar">وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</span> 🌟<br><br>Ada yang bisa saya bantu? Silakan tanya tentang kaidah-kaidah Matn Al-Ajrumiyyah.' },
+    ans:'<span class="ar">وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</span><br><br>Ada yang bisa saya bantu? Silakan tanya tentang kaidah-kaidah Matn Al-Ajrumiyyah.' },
   { keys:['terima kasih','makasih','thanks','syukron'],
-    ans:'<span class="ar">بَارَكَ اللهُ فِيكَ</span> 🌟<br><br>Semoga Allah memberkahi Anda. Teruslah menuntut ilmu!' }
+    ans:'<span class="ar">بَارَكَ اللهُ فِيكَ</span><br><br>Semoga Allah memberkahi Anda. Teruslah menuntut ilmu!' }
 ];
 
 const COMPARE_RN = '<strong>Rafa\' vs Nashab</strong><br>• <strong>Rafa\'</strong> (4 tanda): dhammah, wawu, alif, nun. Untuk fa\'il, mubtada\', khabar, isim kana.<br>• <strong>Nashab</strong> (5 tanda): fathah, alif, kasrah, ya\', buang nun. Untuk maf\'ul bih, hal, tamyiz, khabar kana, isim inna.<br><br>Contoh: <span class="ar">ضَرَبَ زَيْدٌ عَمْرًا</span>, زَيْدٌ marfu\' (fa\'il) dan عَمْرًا manshub (maf\'ul bih).';
-const FALLBACK = 'Maaf, saya belum punya jawaban untuk itu. 🤔<br><br>Coba tanya: <em>i\'rab, rafa\', nashab, jazam, jar, kana, inna, fa\'il, mubtada\', khabar, hal, tamyiz, badal, na\'at, istitsna\', na\'ib fa\'il</em>.';
+const FALLBACK = 'Maaf, saya belum punya jawaban untuk itu.<br><br>Coba tanya: <em>i\'rab, rafa\', nashab, jazam, jar, kana, inna, fa\'il, mubtada\', khabar, hal, tamyiz, badal, na\'at, istitsna\', na\'ib fa\'il</em>.';
 const IMPORTED_QA = [
   { q:"cara belajar kitab ajrumiyyah nahwu", a:"<strong>Cara belajar Al-Ajrumiyyah</strong><br><br>1. Pelajari pengertian kalam dan jenis kata terlebih dahulu.<br>2. Lanjutkan berurutan: i'rab, tanda-tandanya, lalu fungsi kata dalam kalimat.<br>3. Pada setiap bab, baca matan dan terjemah, pahami syarah, kemudian tandai amil, kata yang dipengaruhi, dan alasan tanda i'rab pada contoh.<br>4. Ulangi istilah dengan flashcard dan kerjakan latihan/kuis. Jika menemui kaidah yang belum dipahami, tanyakan nama bab atau istilahnya agar jawabannya lebih terarah." },
   { q:"syarat ciri kalam", a:"Kalam adalah lafaz tersusun yang mufid dengan wadha' Arab. Isim ditandai tanwin, jar, dan alif-lam; fi'il dikenali dengan qad, sin, saufa, atau ta' ta'nits; harf tidak menerima tanda isim maupun fi'il." },
@@ -4139,7 +4208,7 @@ function addChatMessage(text, isUser, sourceQuestion){
   const wrap = document.createElement('div');
   wrap.className = 'flex gap-3' + (isUser ? ' justify-end' : '');
   const avatar = isUser
-    ? `<div class="w-9 h-9 rounded-full grid place-items-center shrink-0" style="background:var(--gold);color:#143023;font-weight:800">👤</div>`
+    ? `<div class="w-9 h-9 rounded-full grid place-items-center shrink-0" style="background:var(--gold);color:#143023;font-weight:800">${ICON('user')}</div>`
     : `<div class="w-9 h-9 rounded-full grid place-items-center shrink-0 dark-glass"><span class="ar-display text-yellow-300 text-sm">ن</span></div>`;
   wrap.innerHTML = `
     ${isUser ? '' : avatar}
