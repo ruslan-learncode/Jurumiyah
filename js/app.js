@@ -1847,6 +1847,27 @@ async function askChatBackend(message, onDelta, history = [], babs = []){
   return answer.trim();
 }
 
+// Apakah elemen ini satu-satunya isi bermakna pada barisnya di dalam gelembung chat?
+// Baris dibatasi oleh <br> atau elemen blok.
+const CHAT_BLOCK_TAGS = /^(?:DIV|P|LI|UL|OL|TABLE|THEAD|TBODY|TR|TD|TH|BLOCKQUOTE|H[1-6]|DETAILS|SUMMARY)$/;
+function arabicStandsAlone(element, root){
+  const hasOtherText = forward => {
+    let current = element;
+    while (current && current !== root){
+      let sibling = forward ? current.nextSibling : current.previousSibling;
+      while (sibling){
+        if (sibling.nodeName === 'BR' || CHAT_BLOCK_TAGS.test(sibling.nodeName)) return false;
+        if (/[\p{L}\p{N}]/u.test(sibling.textContent || '')) return true;
+        sibling = forward ? sibling.nextSibling : sibling.previousSibling;
+      }
+      current = current.parentElement;
+      if (current && CHAT_BLOCK_TAGS.test(current.nodeName)) return false;
+    }
+    return false;
+  };
+  return !hasOtherText(false) && !hasOtherText(true);
+}
+
 function renderChatAnswer(bubble, source, sourceQuestion){
   const mathExpressions = [];
   const underlinedText = [];
@@ -1985,9 +2006,12 @@ function renderChatAnswer(bubble, source, sourceQuestion){
 
   // Isolate Arabic runs from surrounding Indonesian/Latin text so browser bidi
   // rules do not reverse punctuation or put Arabic words on awkward lines.
-  const arabicPattern = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF][\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\u0640\u064B-\u065F\u0670\u06D6-\u06ED\s،؛؟۔۞﴿﴾.,:;!?]*/g;
+  // Tanda kutip di dalam frasa Arab ikut dalam satu kelompok, agar urutan
+  // kata seperti "لَا" فِي النَّهْيِ tidak terbalik.
+  const arabicPattern = /(?:["“«]\s*)?[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF][\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\u0640\u064B-\u065F\u0670\u06D6-\u06ED\s،؛؟۔۞﴿﴾.,:;!?"“”«»]*/g;
   const walker = document.createTreeWalker(bubble, NodeFilter.SHOW_TEXT);
   const arabicNodes = [];
+  const longArabicSpans = [];
   while (walker.nextNode()) arabicNodes.push(walker.currentNode);
   arabicNodes.forEach(node => {
     if (node.parentElement?.closest('.katex')) return;
@@ -1998,7 +2022,8 @@ function renderChatAnswer(bubble, source, sourceQuestion){
     for (const match of value.matchAll(arabicPattern)){
       if (match.index > lastIndex) fragment.append(value.slice(lastIndex, match.index));
       const span = document.createElement('span');
-      span.className = 'chat-arabic' + (match[0].trim().length >= 28 ? ' chat-arabic-block' : '');
+      span.className = 'chat-arabic';
+      if (match[0].trim().length >= 28) longArabicSpans.push(span);
       span.lang = 'ar';
       span.dir = 'rtl';
       span.textContent = match[0];
@@ -2007,6 +2032,12 @@ function renderChatAnswer(bubble, source, sourceQuestion){
     }
     if (lastIndex < value.length) fragment.append(value.slice(lastIndex));
     if (lastIndex > 0) node.replaceWith(fragment);
+  });
+  // Kalimat Arab panjang diberi baris sendiri hanya bila memang berdiri sendiri
+  // pada barisnya. Frasa Arab di tengah daftar bernomor atau kalimat Indonesia
+  // tetap sebaris dengan nomornya dan teks di sekitarnya.
+  longArabicSpans.forEach(span => {
+    if (arabicStandsAlone(span, bubble)) span.classList.add('chat-arabic-block');
   });
   addChatCopyAction(bubble);
   addChatFollowUps(bubble, sourceQuestion);
