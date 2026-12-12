@@ -51,3 +51,28 @@ settings. Never put the API key in HTML, JavaScript, or a public `.env` file.
 The endpoint currently limits each IP to 10 requests per minute and each
 message to 2,000 characters; the in-memory rate limit resets when the process
 restarts and is per worker.
+
+## Tanpa kunci Gemini
+
+Server tetap menyala walaupun `GEMINI_API_KEY` belum diatur. Materi, latihan,
+dan flashcard tetap bisa dipakai; hanya `/api/chat` yang menjawab 503 dengan
+pesan bahwa Ustadz AI belum aktif.
+
+## Berkas statis dan aplikasi di HP (PWA)
+
+FastAPI melayani daftar berkas tetap: `/favicon.svg`, `/manifest.webmanifest`,
+`/sw.js`, `/og-image.png`, dan `/icons/*.png` (gambar ada di folder `assets/`).
+`sw.js` menyimpan halaman utama, ikon, huruf, dan KaTeX agar aplikasi bisa
+dipasang di HP dan dibuka tanpa internet. Setelah mengubah `sw.js`, naikkan
+`VERSION` di dalamnya agar cache lama dibersihkan. Tautan pratinjau (`og:image`)
+dibuat absolut oleh server berdasarkan alamat situs yang diminta.
+
+## CSS Tailwind
+
+Tailwind tidak lagi dimuat dari CDN. CSS-nya sudah dibangun dan ditanam di
+`<style id="tailwind-build">` pada `ajrumiyyah-pro.html`. Setelah menambah kelas
+Tailwind baru di HTML, bangun ulang dengan Node.js terpasang:
+
+```powershell
+python tools/build_tailwind.py
+```
