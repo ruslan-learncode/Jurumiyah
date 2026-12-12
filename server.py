@@ -13,7 +13,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
@@ -23,19 +23,25 @@ app = FastAPI(title="Ajrumiyyah Pro Chat API")
 logger = logging.getLogger(__name__)
 gemini_api_key = os.getenv("GEMINI_API_KEY", "").strip().strip('"').strip("'")
 if not gemini_api_key:
-    raise RuntimeError("GEMINI_API_KEY belum diatur pada environment backend.")
-client = genai.Client(
-    api_key=gemini_api_key,
-    http_options=types.HttpOptions(
-        api_version="v1",
-        timeout=20_000,
-        retry_options=types.HttpRetryOptions(
-            attempts=1,
-            initial_delay=0.5,
-            max_delay=1.0,
-            http_status_codes=[408, 429, 500, 502, 503, 504],
+    # Materi, latihan, dan flashcard tetap bisa dipakai tanpa kunci Gemini.
+    # Hanya /api/chat yang menjawab 503 sampai kuncinya diatur.
+    logger.warning("GEMINI_API_KEY belum diatur; Ustadz AI dinonaktifkan sementara.")
+client = (
+    genai.Client(
+        api_key=gemini_api_key,
+        http_options=types.HttpOptions(
+            api_version="v1",
+            timeout=20_000,
+            retry_options=types.HttpRetryOptions(
+                attempts=1,
+                initial_delay=0.5,
+                max_delay=1.0,
+                http_status_codes=[408, 429, 500, 502, 503, 504],
+            ),
         ),
-    ),
+    )
+    if gemini_api_key
+    else None
 )
 model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
 fallback_model = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite").strip()
@@ -135,13 +141,92 @@ class ChatRequest(BaseModel):
     history: list[ChatHistoryMessage] = Field(default_factory=list, max_length=12)
 
 
+BASE_DIR = Path(__file__).resolve().parent
+HTML_PATH = BASE_DIR / "ajrumiyyah-pro.html"
+SAFE_HOST = re.compile(r"^[A-Za-z0-9.-]+(?::\d{1,5})?$")
+ABSOLUTE_META = re.compile(r'(<meta (?:property|name)="(?:og:url|og:image|twitter:image)" content=")/')
+
+# Berkas statis yang boleh diakses. Daftar tetap agar tidak ada berkas lain yang terbuka.
+STATIC_FILES = {
+    "favicon.svg": ("favicon.svg", "image/svg+xml", "public, max-age=604800"),
+    "manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json", "public, max-age=3600"),
+    "sw.js": ("sw.js", "text/javascript", "no-cache"),
+    "og-image.png": ("assets/og-image.png", "image/png", "public, max-age=604800"),
+    "icons/icon-192.png": ("assets/icon-192.png", "image/png", "public, max-age=604800"),
+    "icons/icon-512.png": ("assets/icon-512.png", "image/png", "public, max-age=604800"),
+    "icons/icon-maskable-512.png": ("assets/icon-maskable-512.png", "image/png", "public, max-age=604800"),
+    "icons/apple-touch-icon.png": ("assets/apple-touch-icon.png", "image/png", "public, max-age=604800"),
+}
+
+
+def site_url(request: Request) -> str:
+    """Alamat situs untuk tautan pratinjau (og:image) yang harus absolut."""
+    host = request.headers.get("x-forwarded-host") or request.headers.get("host") or ""
+    host = host.split(",")[0].strip()
+    proto = (request.headers.get("x-forwarded-proto") or request.url.scheme or "https").split(",")[0].strip()
+    if not SAFE_HOST.match(host) or proto not in {"http", "https"}:
+        return ""
+    return f"{proto}://{host}"
+
+
 @app.get("/", include_in_schema=False)
-def home():
-    return FileResponse(Path(__file__).with_name("ajrumiyyah-pro.html"))
+def home(request: Request):
+    html = HTML_PATH.read_text(encoding="utf-8")
+    base = site_url(request)
+    if base:
+        html = ABSOLUTE_META.sub(lambda m: m.group(1) + base + "/", html)
+    return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
+
+
+def static_file(name: str) -> Response:
+    entry = STATIC_FILES.get(name)
+    if entry is None:
+        raise HTTPException(status_code=404, detail="Tidak ditemukan.")
+    relative_path, media_type, cache_control = entry
+    path = BASE_DIR / relative_path
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Tidak ditemukan.")
+    headers = {"Cache-Control": cache_control}
+    if name == "sw.js":
+        headers["Service-Worker-Allowed"] = "/"
+    return FileResponse(path, media_type=media_type, headers=headers)
+
+
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon():
+    return static_file("favicon.svg")
+
+
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def manifest():
+    return static_file("manifest.webmanifest")
+
+
+@app.get("/sw.js", include_in_schema=False)
+def service_worker():
+    return static_file("sw.js")
+
+
+@app.get("/og-image.png", include_in_schema=False)
+def og_image():
+    return static_file("og-image.png")
+
+
+@app.get("/icons/{name}", include_in_schema=False)
+def icon(name: str):
+    return static_file(f"icons/{name}")
 
 
 @app.post("/api/chat")
 def chat(payload: ChatRequest, request: Request):
+    if client is None:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Ustadz AI belum aktif karena kunci Gemini belum diatur di server. "
+                "Materi, latihan, dan flashcard tetap bisa dipakai seperti biasa."
+            ),
+        )
     message = payload.message.strip()
     if not message:
         raise HTTPException(status_code=400, detail="Pesan masih kosong.")
