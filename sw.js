@@ -1,13 +1,17 @@
 /* Service worker Modul Al-Ajrumiyyah: aplikasi tetap bisa dibuka tanpa internet.
    Halaman utama diambil dari jaringan lebih dulu (agar pembaruan langsung terlihat),
    lalu memakai salinan tersimpan saat offline. Ganti VERSION untuk membersihkan cache lama. */
-const VERSION = 'ajrumiyyah-v1';
+const VERSION = 'ajrumiyyah-v2';
 const PRECACHE = [
   '/',
   '/favicon.svg',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  '/icons/icon-512.png',
+  '/js/data-materi.js',
+  '/js/data-latihan.js',
+  '/js/data-ustadz.js',
+  '/js/app.js'
 ];
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
@@ -54,7 +58,8 @@ self.addEventListener('fetch', event => {
               if (response.ok || response.type === 'opaque') cache.put(request, response.clone());
               return response;
             })
-            .catch(() => cached);
+            // Saat offline, pakai salinan berkas yang sama walau penanda versinya (?v=) berbeda.
+            .catch(() => cached || cache.match(request, { ignoreSearch:true }));
           return cached || network;
         })
       )

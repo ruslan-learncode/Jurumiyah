@@ -1,10 +1,10 @@
 """Bangun ulang CSS Tailwind yang ditanam di ajrumiyyah-pro.html.
 
-Jalankan setelah menambah atau mengubah kelas Tailwind di HTML:
+Jalankan setelah menambah atau mengubah kelas Tailwind di HTML atau di js/*.js:
 
     python tools/build_tailwind.py
 
-Butuh Node.js (npx). Skrip memindai kelas yang dipakai di HTML, membuat CSS
+Butuh Node.js (npx). Skrip memindai kelas yang dipakai di HTML dan js/*.js, membuat CSS
 yang sudah diperkecil, lalu menggantikan isi <style id="tailwind-build">.
 """
 
@@ -34,7 +34,9 @@ def main() -> int:
         entry.write_text("@tailwind base;\n@tailwind components;\n@tailwind utilities;\n", encoding="utf-8")
         output = tmp_path / "output.css"
         subprocess.run(
-            ["npx", "--yes", "tailwindcss@3.4.17", "-c", str(CONFIG), "--content", str(source),
+            ["npx", "--yes", "tailwindcss@3.4.17", "-c", str(CONFIG),
+             # Templat HTML di js/*.js juga memakai kelas Tailwind.
+             "--content", ",".join([source.as_posix(), (ROOT / "js" / "*.js").as_posix()]),
              "-i", str(entry), "-o", str(output), "--minify"],
             check=True,
             shell=sys.platform == "win32",
