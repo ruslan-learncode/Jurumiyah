@@ -1794,7 +1794,7 @@ function chatUserError(message){
 async function askChatBackend(message, onDelta, history = [], babs = []){
   const endpoint = window.CHAT_API_URL || '/api/chat';
   const requestStartedAt = performance.now();
-  if (navigator.onLine === false) throw chatUserError('Anda sedang offline. Materi dan latihan tetap bisa dipakai; Ustadz AI membutuhkan koneksi internet.');
+  if (navigator.onLine === false) throw chatUserError('Mohon maaf, perangkat Anda sedang tidak terhubung ke internet. Ustadz AI memerlukan koneksi internet, sedangkan materi dan latihan tetap dapat dipakai.');
   const response = await fetch(endpoint, {
     method:'POST',
     headers:{'Content-Type':'application/json'},
@@ -1804,9 +1804,9 @@ async function askChatBackend(message, onDelta, history = [], babs = []){
   if (!response.ok){
     const data = await response.json().catch(() => ({}));
     const detail = typeof data.detail === 'string' ? data.detail : '';
-    throw chatUserError(detail || 'Server Ustadz AI sedang bermasalah. Coba lagi sebentar lagi.');
+    throw chatUserError(detail || CHAT_BUSY_TEXT);
   }
-  if (!response.body) throw chatUserError('Browser ini belum mendukung jawaban bertahap. Coba perbarui browser Anda.');
+  if (!response.body) throw chatUserError('Mohon maaf, peramban ini belum mendukung Ustadz AI. Silakan perbarui peramban Anda.');
 
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
@@ -1834,7 +1834,7 @@ async function askChatBackend(message, onDelta, history = [], babs = []){
     if (done) break;
   }
   if (pending.trim()) consumeLine(pending);
-  if (!answer.trim()) throw chatUserError('Ustadz AI tidak mengirim jawaban. Coba tanyakan sekali lagi.');
+  if (!answer.trim()) throw chatUserError('Mohon maaf, Ustadz AI belum dapat menyusun jawaban. Silakan ajukan pertanyaan Anda sekali lagi.');
   const completedAt = performance.now();
   console.info('Chat latency', {
     requestId: response.headers.get('X-Chat-Request-ID'),
@@ -2359,12 +2359,15 @@ function recentChatHistory(){
   ]);
 }
 
-// Ubah kesalahan teknis menjadi pesan yang bisa dipahami pengguna.
+// Ubah kesalahan teknis menjadi pesan formal. Pesan untuk pengguna tidak pernah
+// menyebut penyedia AI, nama model, kode galat, atau rincian teknis lain.
+const CHAT_BUSY_TEXT = 'Mohon maaf, Ustadz AI sedang melayani banyak pertanyaan sehingga belum dapat menjawab saat ini. Silakan coba kembali beberapa saat lagi.';
 function chatErrorText(error){
   if (error && error.userFacing && error.message) return String(error.message);
   const message = error && error.message ? String(error.message) : '';
-  if (error instanceof SyntaxError || /json/i.test(message)) return 'Server Ustadz AI mengirim jawaban yang tidak lengkap. Coba lagi sebentar lagi.';
-  return 'Koneksi ke server Ustadz AI terputus. Periksa internet Anda lalu coba lagi.';
+  if (error instanceof SyntaxError || /json/i.test(message)) return CHAT_BUSY_TEXT;
+  if (navigator.onLine === false) return 'Mohon maaf, perangkat Anda sedang tidak terhubung ke internet. Silakan periksa koneksi, lalu coba kembali.';
+  return CHAT_BUSY_TEXT;
 }
 
 function sendChat(){
@@ -2435,12 +2438,12 @@ function sendChat(){
         console.error('Chat backend error:', error);
         const reason = chatErrorText(error);
         if (answerBubble){
-          renderChatAnswer(answerBubble, `${streamedAnswer}\n\n*Jawaban terputus. ${reason}*`);
+          renderChatAnswer(answerBubble, `${streamedAnswer}\n\n*Mohon maaf, jawaban ini belum selesai. ${reason}*`);
         } else {
           // Tampilkan jawaban lokal yang umum bila ada, agar pengguna tetap mendapat penjelasan.
           const generalAnswer = findBotAnswer(contextualQuestion, true);
           const notice = `<p class="chat-error-note">${esc(reason)}</p>`;
-          addChatMessage(generalAnswer ? `${notice}<p class="mt-2"><strong>Sementara itu, penjelasan umum dari materi:</strong></p>${generalAnswer}` : notice, false, generalAnswer ? contextualQuestion : undefined);
+          addChatMessage(generalAnswer ? `${notice}<p class="mt-2"><strong>Sementara itu, berikut ringkasan materi yang berkaitan dengan pertanyaan Anda:</strong></p>${generalAnswer}` : notice, false, generalAnswer ? contextualQuestion : undefined);
         }
       }
     }

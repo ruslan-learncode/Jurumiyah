@@ -117,19 +117,29 @@ def is_timeout_error(exc: Exception) -> bool:
     )
 
 
+# Pesan untuk pengguna sengaja formal dan tidak menyebut penyedia, nama model,
+# kode galat, atau rincian teknis lain. Rincian itu hanya dicatat di log server.
+BUSY_MESSAGE = (
+    "Mohon maaf, Ustadz AI sedang melayani banyak pertanyaan sehingga belum dapat "
+    "menjawab saat ini. Silakan coba kembali beberapa saat lagi."
+)
+UNAVAILABLE_MESSAGE = (
+    "Mohon maaf, Ustadz AI untuk sementara belum dapat digunakan. "
+    "Materi, latihan, dan kartu hafalan tetap dapat dipakai seperti biasa."
+)
+EMPTY_ANSWER_MESSAGE = (
+    "Mohon maaf, Ustadz AI belum dapat menyusun jawaban. "
+    "Silakan ajukan pertanyaan Anda sekali lagi."
+)
+
+
 def model_error_message(exc: Exception) -> str:
-    """Pesan singkat untuk pengguna. Rincian teknis hanya dicatat di log server."""
+    """Pesan formal untuk pengguna; tidak pernah memuat nama penyedia atau rincian teknis."""
     detail = str(exc).upper()
-    status = error_status(exc)
-    if status == "429" or "RESOURCE_EXHAUSTED" in detail:
-        return "Ustadz AI sedang menerima terlalu banyak pertanyaan. Coba lagi beberapa menit lagi."
-    if is_timeout_error(exc):
-        return "Ustadz AI terlalu lama menjawab. Coba lagi, atau persingkat pertanyaannya."
-    if status in {"500", "502", "503"} or "UNAVAILABLE" in detail or "INTERNAL" in detail:
-        return "Layanan Ustadz AI sedang sibuk. Coba lagi sebentar lagi."
-    if status in {"400", "401", "403", "404"} or "PERMISSION_DENIED" in detail or "API KEY" in detail:
-        return "Ustadz AI sedang tidak bisa dipakai karena pengaturan server. Materi dan latihan tetap bisa dipakai."
-    return "Ustadz AI belum bisa menjawab sekarang. Coba lagi sebentar lagi."
+    if error_status(exc) in {"400", "401", "403", "404"} or "PERMISSION_DENIED" in detail or "API KEY" in detail:
+        return UNAVAILABLE_MESSAGE
+    # Sibuk, kuota habis, waktu habis, atau galat server lainnya.
+    return BUSY_MESSAGE
 
 
 def should_try_fallback(exc: Exception) -> bool:
@@ -302,10 +312,7 @@ def chat(payload: ChatRequest, request: Request):
     if client is None:
         raise HTTPException(
             status_code=503,
-            detail=(
-                "Ustadz AI belum aktif karena kunci Gemini belum diatur di server. "
-                "Materi, latihan, dan flashcard tetap bisa dipakai seperti biasa."
-            ),
+            detail=UNAVAILABLE_MESSAGE,
         )
     message = payload.message.strip()
     if not message:
@@ -362,7 +369,10 @@ def chat(payload: ChatRequest, request: Request):
     if len(recent) >= RATE_LIMIT:
         raise HTTPException(
             status_code=429,
-            detail="Terlalu banyak pesan. Silakan tunggu sebentar lalu coba lagi.",
+            detail=(
+                "Mohon maaf, Anda telah mengirim banyak pertanyaan dalam waktu singkat. "
+                "Silakan tunggu sebentar, lalu coba kembali."
+            ),
         )
     recent.append(now)
 
@@ -414,7 +424,10 @@ def chat(payload: ChatRequest, request: Request):
                                 "Markdown seperti titik pada nomor daftar. Jika pengguna meminta "
                                 "tabel, berikan dalam format tabel Markdown dengan header dan "
                                 "baris pemisah (| Kolom | Kolom | lalu |---|---|); jangan "
-                                "menyusun kolom hanya dengan tab atau spasi."
+                                "menyusun kolom hanya dengan tab atau spasi. "
+                                "Jika ditanya tentang dirimu, model, atau teknologi yang dipakai, "
+                                "jawablah bahwa kamu adalah Ustadz AI, asisten belajar aplikasi ini, "
+                                "tanpa menyebut nama perusahaan, penyedia, atau model AI apa pun."
                             ),
                             max_output_tokens=3500 if message.startswith("[SUMBER TERJEMAH BAB AJRUMIYYAH]") else 700,
                             temperature=0.3,
@@ -454,7 +467,7 @@ def chat(payload: ChatRequest, request: Request):
                     stream_open_ms,
                     (time.perf_counter() - started_at) * 1000,
                 )
-                yield ndjson_event(error="Ustadz AI tidak mengirim jawaban. Coba tanyakan sekali lagi.")
+                yield ndjson_event(error=EMPTY_ANSWER_MESSAGE)
                 return
             store_cached_answer(key, answer)
             logger.info(

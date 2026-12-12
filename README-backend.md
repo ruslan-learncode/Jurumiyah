@@ -6,9 +6,12 @@ newline-delimited JSON, so the browser can show text as it arrives. Gemini
 requests have a 20-second HTTP timeout. If the selected model returns HTTP 429,
 500, 502, 503 or 504 (including `DEADLINE_EXCEEDED`), or times out before
 sending any text, the backend tries `GEMINI_FALLBACK_MODEL` (defaults to
-`gemini-3.5-flash-lite`). If both fail, the browser receives a short Indonesian
-message (for example, "Ustadz AI terlalu lama menjawab"); the technical detail
-stays in the server log. Successful
+`gemini-3.5-flash-lite`). If both fail, the browser receives one formal
+Indonesian message ("Mohon maaf, Ustadz AI sedang melayani banyak pertanyaan
+..."), followed by a summary from the local material when one exists. Messages
+shown to users never name the AI provider, the model, an error code or other
+technical detail; those stay in the server log, and the system instruction tells
+the model to introduce itself only as Ustadz AI. Successful
 answers are cached in memory for 15 minutes (up to 256 entries); cached answers
 are returned immediately. The cache is local to each process and clears when
 the backend restarts.
