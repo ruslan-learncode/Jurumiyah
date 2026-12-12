@@ -212,9 +212,30 @@ def chapter_sources() -> dict[str, str]:
     return _chapter_sources
 
 
+# Cara menghitung daftar yang mudah keliru, mengikuti matan dan At-Tuhfah as-Saniyyah
+# (sama dengan penjelasan di js/data-materi.js).
+COUNT_NOTES = {
+    "bab-06": (
+        "Cara menghitung: nawashib ada sepuluh, dan الْجَوَابُ بِالْفَاءِ، وَالْوَاوِ، وَأَوْ "
+        "dihitung tiga (fa', wawu, dan au). Jawazim ada delapan belas, dari لَمْ sampai "
+        "كَيْفَمَا. وَإِذَا فِي الشِّعْرِ خَاصَّةً adalah tambahan matan di luar delapan belas "
+        "itu: tulis sebagai catatan tanpa nomor sesudah daftar, jangan diberi nomor 19."
+    ),
+    "bab-16": (
+        "Cara menghitung lima belas menurut At-Tuhfah as-Saniyyah: zharaf zaman dan zharaf "
+        "makan dihitung satu, khabar kana dan isim inna dihitung satu, lalu tabi' bagi yang "
+        "manshub dihitung empat (na't, 'athaf, taukid, dan badal)."
+    ),
+}
+
+
 def grounding_text(babs: list[str]) -> str:
     sources = chapter_sources()
-    chosen = [sources[bab] for bab in dict.fromkeys(babs) if bab in sources]
+    chosen = [
+        sources[bab] + ("\n" + COUNT_NOTES[bab] if bab in COUNT_NOTES else "")
+        for bab in dict.fromkeys(babs)
+        if bab in sources
+    ]
     if not chosen:
         return ""
     return (
@@ -405,7 +426,10 @@ def chat(payload: ChatRequest, request: Request):
                                 "berpijaklah pada Matn al-Ajurrumiyyah karya Ibnu Ajurrum dan syarahnya "
                                 "At-Tuhfah as-Saniyyah; jika pesan menyertakan bahan rujukan dari matan, "
                                 "dahulukan bahan itu dan jangan menambah anggota daftar yang tidak ada "
-                                "di sana. Bila ada perbedaan pendapat ulama nahwu, sebutkan singkat. Jawab sapaan "
+                                "di sana. Bila matan menyebut jumlah, nomori daftar tepat sebanyak jumlah itu; "
+                                "unsur yang matan sebut di luar hitungan, seperti yang khusus dalam syair, "
+                                "tulis sebagai catatan tanpa nomor sesudah daftar. "
+                                "Bila ada perbedaan pendapat ulama nahwu, sebutkan singkat. Jawab sapaan "
                                 "hanya jika pengguna menyapa; untuk pertanyaan langsung, jangan "
                                 "membuka dengan salam yang tidak diminta. Jawab dengan ringkas, "
                                 "umumnya 3-5 poin bila perlu membuat daftar, dan jangan memotong "
