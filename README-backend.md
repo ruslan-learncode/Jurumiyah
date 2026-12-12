@@ -3,9 +3,12 @@
 The HTML frontend and `/api/chat` endpoint are served from the same FastAPI app.
 The endpoint uses Gemini's stable Generate Content streaming API and returns
 newline-delimited JSON, so the browser can show text as it arrives. Gemini
-requests have a 20-second HTTP timeout. If the selected model returns HTTP 503
-or times out before sending any text, the backend tries
-`GEMINI_FALLBACK_MODEL` (defaults to `gemini-3.5-flash-lite`). Successful
+requests have a 20-second HTTP timeout. If the selected model returns HTTP 429,
+500, 502, 503 or 504 (including `DEADLINE_EXCEEDED`), or times out before
+sending any text, the backend tries `GEMINI_FALLBACK_MODEL` (defaults to
+`gemini-3.5-flash-lite`). If both fail, the browser receives a short Indonesian
+message (for example, "Ustadz AI terlalu lama menjawab"); the technical detail
+stays in the server log. Successful
 answers are cached in memory for 15 minutes (up to 256 entries); cached answers
 are returned immediately. The cache is local to each process and clears when
 the backend restarts.
@@ -14,6 +17,15 @@ The browser checks its local knowledge base first. When it has no local answer,
 the backend receives the latest question and up to six completed chat exchanges
 so follow-up questions can use the conversation context. The API also accepts
 requests without history for backward compatibility.
+
+Questions that ask for a count, a list, a comparison or a reason (for example
+"sebutkan", "berapa", "perbedaan", "mengapa") skip the general local answers and
+go to the backend. The browser also sends up to three chapter ids it recognizes
+in the question (`babs`, such as `["bab-06"]`). The backend adds those chapters'
+matan and Indonesian translation from `js/data-materi.js` to the prompt, so the
+answer follows the text of Matn al-Ajurrumiyyah. If the backend fails, the
+browser shows the error message followed by the general local answer, when one
+exists.
 
 ## Inspect chat latency
 
@@ -61,17 +73,37 @@ pesan bahwa Ustadz AI belum aktif.
 ## Berkas statis dan aplikasi di HP (PWA)
 
 FastAPI melayani daftar berkas tetap: `/favicon.svg`, `/manifest.webmanifest`,
-`/sw.js`, `/og-image.png`, dan `/icons/*.png` (gambar ada di folder `assets/`).
+`/sw.js`, `/og-image.png`, `/icons/*.png` (gambar ada di folder `assets/`), dan
+skrip aplikasi `/js/*.js`.
 `sw.js` menyimpan halaman utama, ikon, huruf, dan KaTeX agar aplikasi bisa
 dipasang di HP dan dibuka tanpa internet. Setelah mengubah `sw.js`, naikkan
 `VERSION` di dalamnya agar cache lama dibersihkan. Tautan pratinjau (`og:image`)
 dibuat absolut oleh server berdasarkan alamat situs yang diminta.
 
+## Struktur berkas aplikasi
+
+- `ajrumiyyah-pro.html`: kerangka halaman dan CSS.
+- `js/data-materi.js`: matan, terjemah, syarah, dan pembahasan tiap bab.
+- `js/data-latihan.js`: flashcard dan bank soal kuis.
+- `js/data-ustadz.js`: basis pengetahuan lokal Ustadz AI.
+- `js/app.js`: logika aplikasi. Dimuat terakhir karena memakai data di atas.
+- `arsip/`: berkas lama yang tidak dipakai aplikasi.
+
+HTML memuat skrip dengan penanda versi, misalnya `js/app.js?v=1a2b3c4d5e`.
+Setelah mengubah berkas di `js/`, perbarui penandanya:
+
+```powershell
+python tools/perbarui_versi.py
+```
+
+Berkas baru di `js/` juga perlu ditambahkan ke `STATIC_FILES` di `server.py`
+dan ke daftar `PRECACHE` di `sw.js`.
+
 ## CSS Tailwind
 
 Tailwind tidak lagi dimuat dari CDN. CSS-nya sudah dibangun dan ditanam di
 `<style id="tailwind-build">` pada `ajrumiyyah-pro.html`. Setelah menambah kelas
-Tailwind baru di HTML, bangun ulang dengan Node.js terpasang:
+Tailwind baru di HTML atau di `js/*.js`, bangun ulang dengan Node.js terpasang:
 
 ```powershell
 python tools/build_tailwind.py
