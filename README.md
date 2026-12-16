@@ -34,3 +34,7 @@ Ruslanudin, M. (2026). *Matn Al-Ajrumiyyah - Modul Interaktif Pro* (Versi 1.2.2)
 ```
 
 Metadata sitasi lengkap ada di [CITATION.cff](CITATION.cff). GitHub juga menampilkan tombol **Cite this repository** di sisi kanan halaman repo.
+
+## Catatan pengembangan
+
+Sebagian kode aplikasi ini dikembangkan dengan bantuan Claude (Anthropic) sebagai asisten pemrograman. Rancangan, materi, dan pemeriksaan akhir dilakukan oleh pengembang.
