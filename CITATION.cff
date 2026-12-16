@@ -6,7 +6,24 @@ date-released: 2026-12-16
 url: "https://jurumiyah.pesantrenperadaban.my.id/"
 authors:
   - family-names: "Ruslanudin"
+    given-names: "Muhamad"cff-version: 1.2.0
+message: "Jika Anda menggunakan perangkat lunak ini dalam penelitian atau pembelajaran, silakan sitasi menggunakan metadata berikut."
+title: "Matn Al-Ajrumiyyah — Modul Interaktif Pro"
+version: 1.1.1
+date-released: 2026-12-16
+url: "https://jurumiyah.pesantrenperadaban.my.id/"
+authors:
+  - family-names: "Ruslanudin"
     given-names: "Muhamad"
+    orcid: "https://orcid.org/0009-0006-1156-8306"
+    affiliation: "Pesantren Peradaban"
+keywords:
+  - "Arabic Grammar"
+  - "Ilmu Nahwu"
+  - "Matn Al-Ajrumiyyah"
+  - "Interactive Learning"
+  - "Educational Technology"
+
     orcid: "https://orcid.org"
     affiliation: "Pesantren Peradaban"
 keywords:
