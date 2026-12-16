@@ -6,12 +6,12 @@ type: software
 authors:
   - family-names: "Ruslanudin"
     given-names: "Muhamad"
-    orcid: "https:// orcid.org/0009-0006-1156-8306"
+    orcid: "https://orcid.org/0009-0006-1156-8306"
     affiliation: "Pesantren Peradaban"
-version: "1.2.0"
+version: "1.2.2"
 date-released: "2026-12-16"
-repository-code: "https:// https://github.com"
-url: "https:// jurumiyah.pesantrenperadaban.my.id/"
+repository-code: "https://github.com/ruslan-learncode/Jurumiyah"
+url: "https://jurumiyah.pesantrenperadaban.my.id/"
 keywords:
   - "Arabic Grammar"
   - "Ilmu Nahwu"
