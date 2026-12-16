@@ -9,6 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-1156-8306"
     affiliation: "Pesantren Peradaban"
 version: "1.2.2"
+doi: "10.5281/zenodo.25280491"
 date-released: "2026-12-16"
 repository-code: "https://github.com/ruslan-learncode/Jurumiyah"
 url: "https://jurumiyah.pesantrenperadaban.my.id/"
